@@ -144,8 +144,12 @@ def downloads(chosen, selected):
                            "bhaava-direction.txt", "text/plain", on_click="ignore")
 
 
-def show(state: Studio, cases):
+def show(state: Studio, cases, *, public_only: bool = False):
     widgets = st.session_state
+    if public_only:
+        state.provider = "Offline tones"
+        if state.cache.root is not None:
+            state.cache = AudioCache()
     if widgets.pop("project_reset", False):
         widgets.update(state.draft)
         widgets["disk_mode"] = bool(state.cache.root)
@@ -171,7 +175,7 @@ def show(state: Studio, cases):
     def provider_changed():
         state.provider = widgets.provider
 
-    if state.provider == LABEL:
+    if not public_only and state.provider == LABEL:
         from bhaava.ui.live import show as speech_studio
         st.selectbox("Provider", ["Offline tones", LABEL], key="provider", on_change=provider_changed)
         speech_studio(cases)
@@ -179,8 +183,12 @@ def show(state: Studio, cases):
 
     title, storage = st.container(key="studio_title").columns([4, 1], vertical_alignment="center")
     title.title("Director Studio")
-    disk = storage.toggle("Save locally", key="disk_mode",
-                          help="Off: audio and responses stay in this session. On: save new outputs privately under data/.")
+    if public_only:
+        storage.caption("Session memory only")
+        disk = False
+    else:
+        disk = storage.toggle("Save locally", key="disk_mode",
+                              help="Off: audio and responses stay in this session. On: save new outputs privately under data/.")
     if disk != (state.cache.root is not None):
         state.cache = AudioCache(state.root if disk else None)
     if widgets.get("project_notice"):
@@ -195,8 +203,10 @@ def show(state: Studio, cases):
                       format_func=lambda v: f"{v} · {cases[v].text}" if v in cases else "Custom dialogue",
                       on_change=example_changed)
     language.selectbox("Language", list(BUCKETS.values()), key="language")
-    provider.selectbox("Provider", ["Offline tones", LABEL], key="provider",
-                       on_change=provider_changed)
+    if public_only:
+        provider.selectbox("Provider", ["Offline tones"], disabled=True)
+    else:
+        provider.selectbox("Provider", ["Offline tones", LABEL], key="provider", on_change=provider_changed)
     voice.selectbox("Speaker", ["Unavailable" if unavailable else "Oscillator"], disabled=True)
     script, action = st.container(key="script").columns([3, 1], vertical_alignment="center")
     script.text_area("Shared dialogue", height=70, key="dialogue", placeholder="Write a line for both takes…")
@@ -243,4 +253,5 @@ def show(state: Studio, cases):
         verification.show(state)
     if not unavailable:
         directions.show(state)
-    projects.manage(state, cases)
+    if not public_only:
+        projects.manage(state, cases)

@@ -6,6 +6,10 @@ Bhaava is a local expressive speech direction and evaluation workstation for cre
 
 [Watch the narrated 90-second demo (MP4)](docs/Bhava-90s_Demo.mp4). It shows the local workflow with synthetic narration, labeled test tones and published pilot measurements.
 
+## Community Cloud
+
+Deploy the `community-cloud` branch with entry point `streamlit_app.py`, Python 3.11 and an empty Secrets field. This public entry point shows the offline rehearsal, manual direction and take revision with synthetic tones, and published pilot measurements. It never contacts Sarvam or loads private archives. Visitor edits and generated tones are session-only. The complete local workstation remains on `main`.
+
 ## What you can do
 
 - **Direct:** Preview validated emotion and sound controls, choose a language and speaker, and set pace, pitch and loudness. Keep a single variable fixed for controlled work or use independent creative settings.

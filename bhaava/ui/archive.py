@@ -330,19 +330,23 @@ def participant_results():
                "between-person variation. Any interval is conditional on these clips.")
 
 
+def public_demo():
+    st.caption("Public rehearsal · synthetic test tones. Neither clip contains speech.")
+    for col, label, hz in zip(st.columns(2), ("Clip 1", "Clip 2"), (440, 660)):
+        col.write(label)
+        col.audio(tone(hz), format="audio/wav")
+    st.caption("Listen for pitch, then open Research Dashboard for the genuine, aggregate speech findings.")
+    if st.toggle("Reveal the speech experiment"):
+        pilot()
+
+
 def demo(state):
     st.title("Same words. Same voice. Can you hear the difference?")
     clips = recordings() if enabled("PRIVATE_DEMO") else []
     pairs = {language: [clip for clip in clips if clip.language == language] for language in EXAMPLES}
     languages = [language for language, pair in pairs.items() if len(pair) == 2]
     if not languages:
-        st.caption("Public rehearsal · synthetic test tones. Neither clip contains speech.")
-        for col, label, hz in zip(st.columns(2), ("Clip 1", "Clip 2"), (440, 660)):
-            col.write(label)
-            col.audio(tone(hz), format="audio/wav")
-        st.caption("Listen for pitch, then open Research Dashboard for the genuine, aggregate speech findings.")
-        if st.toggle("Reveal the speech experiment"):
-            pilot()
+        public_demo()
         return
     language = st.selectbox("Demo language", languages)
     pair = pairs[language]
