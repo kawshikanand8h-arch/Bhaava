@@ -4,7 +4,7 @@
 
 Bhaava is a local expressive speech direction and evaluation workstation for creators and researchers. It keeps dialogue fixed while you direct, compare and revise takes, then separates what the signal measures from what a listener actually hears.
 
-[Watch the narrated 90-second demo (MP4)](docs/Bhaava-90s-Narrated.mp4). It shows the local workflow with synthetic narration, labeled test tones and published pilot measurements.
+[Watch the narrated 90-second demo (MP4)](docs/Bhava-90s_Demo.mp4). It shows the local workflow with synthetic narration, labeled test tones and published pilot measurements.
 
 ## What you can do
 

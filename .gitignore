@@ -32,7 +32,7 @@ secrets.toml
 *.tar.gz
 *.webm
 *.mp4
-!docs/Bhaava-90s-Narrated.mp4
+!docs/Bhava-90s_Demo.mp4
 *.transcript.json
 screenshots/
 **/final-qa/
