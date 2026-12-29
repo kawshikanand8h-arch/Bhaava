@@ -1,0 +1,12 @@
+# Bhaava architecture
+
+`app.py` renders the operator workstation. `listen.py` is a separate, invite-only, loopback Streamlit entry point with no operator navigation. The public build defaults to offline tones; it does not need an account, archive or network connection. The archive, listening permission and demo permission are independently configured at launch. When private paths or credentials are configured, both entry points check the bind address before rendering.
+
+- **Dialogue and synthesis:** Pydantic validates a closed script grammar; original text remains separate from tags and creative notes. The expressive REST adapter sends WAV-only requests, validates returned PCM and categorizes provider failures and warnings. No model substitution or automatic paid retry.
+- **Accounting:** SQLite `BEGIN IMMEDIATE` serializes reservations and fixes limits on first use. Spending is reserved before HTTP dispatch. Attempts survive failures and restarts; pending or failed attempts require reconciliation. The emergency stop applies across the persisted ledger. Recorded cost estimates and actual platform debits are separate.
+- **Revision state:** Immutable script/audio/digest records link to parents. Mutable active pointers and a preferred selection can change without rewriting a recording; old records infer the active take from the latest row until explicitly restored. Fixture projects retain their existing offline versioned manifests.
+- **Archive:** Fixed operator-attested slots index byte-for-byte copies by SHA-256 in owner-only storage outside the checkout. PCM is revalidated on playback. A damaged copy can be recovered only from identical source bytes. Native audio strips original header metadata for blind playback.
+- **Research:** NumPy PCM analysis is cached by content and configuration with bounded memory per workspace. Analysis v1 measures waveform envelopes, short-window spectrum, periodic F0, level and quiet periods. Transcript alignment preserves combining marks and distinguishes missing and additional tokens. The saved Saaras review is read locally; human attribution remains separate from measured error counts. Manual direction is available without 105B.
+- **Listening:** An invite code resumes a random, frozen order; the database stores only its digest. One response per clip and code is enforced in SQLite. Only fully completed sessions enter the independent summary.
+
+See [Methods](EVALUATION_METHODS.md), [Privacy](PRIVACY.md) and [Installation](INSTALLATION.md) for operational details.

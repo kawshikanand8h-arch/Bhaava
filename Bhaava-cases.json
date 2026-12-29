@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "purpose": "Draft listening-test inputs. No generated audio or measured results.",
+  "instructions": "Keep the spoken text identical for A and B. Hide both directions and contexts from listeners. Randomize clip order and label order independently. Store the mapping separately.",
+  "cases": [
+    {"id":"ML01","bucket":"Malayalam","text":"നീ വന്നല്ലോ.","a":["Relieved","You waited through a long delay. Your friend finally arrives."],"b":["Surprised","Your friend had said they could not come. They appear at the door."]},
+    {"id":"ML02","bucket":"Malayalam","text":"ശരി, ഞാൻ വരാം.","a":["Eager","You are accepting an invitation you hoped for."],"b":["Reluctant","You agreed to help even though you wanted to stay home."]},
+    {"id":"ML03","bucket":"Malayalam","text":"ഒന്നു കൂടി നോക്കൂ.","a":["Encouraging","A student is one step away from solving a puzzle."],"b":["Impatient","The same obvious detail has been missed three times."]},
+    {"id":"ML04","bucket":"Malayalam","text":"ഇത് നീ തന്നെയാണോ ചെയ്തത്?","a":["Impressed","Your younger sibling built an incredible model."],"b":["Suspicious","Someone changed your project without asking."]},
+    {"id":"EN01","bucket":"Indian English","text":"You made it.","a":["Relieved","A friend arrives just before the train leaves."],"b":["Proud","A friend finally passes an exam after months of work."]},
+    {"id":"EN02","bucket":"Indian English","text":"We need to talk.","a":["Excited","You have wonderful news that you can barely keep secret."],"b":["Serious","You need to discuss a missed deadline in private."]},
+    {"id":"EN03","bucket":"Indian English","text":"That was your idea?","a":["Impressed","The solution saved the entire team a week of work."],"b":["Skeptical","The idea depends on a deadline nobody can meet."]},
+    {"id":"EN04","bucket":"Indian English","text":"Take your time.","a":["Reassuring","A nervous friend is practising a speech."],"b":["Sarcastic","Your friend is still choosing shoes as the bus pulls away."]},
+    {"id":"MX01","bucket":"Malayalam-English","text":"നമ്മുടെ project select ആയി.","a":["Excited","The team has just won a place in the final."],"b":["Stunned","You had already packed up after expecting rejection."]},
+    {"id":"MX02","bucket":"Malayalam-English","text":"ഇന്ന് തന്നെ submit ചെയ്യണോ?","a":["Anxious","Half the report is still unfinished."],"b":["Curious","The work is ready. You are checking the submission date."]},
+    {"id":"MX03","bucket":"Malayalam-English","text":"നീ ആ message കണ്ടോ?","a":["Playful","You sent an inside joke to your best friend."],"b":["Worried","The venue changed and your friend may be at the wrong place."]},
+    {"id":"MX04","bucket":"Malayalam-English","text":"ഇനി ഒരു take കൂടി എടുക്കാം.","a":["Encouraging","The actor was almost perfect and needs confidence."],"b":["Frustrated","Another recording was ruined by background noise."]}
+  ]
+}
